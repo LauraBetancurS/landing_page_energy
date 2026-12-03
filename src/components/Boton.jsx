@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import Icono from './Icono.jsx';
 
-// Botón con la esquina recortada y flecha. variante: 'lima' | 'oscuro' | 'claro' | 'gris'
+// Botón píldora con la flecha en un círculo. variante: 'lima' | 'oscuro' | 'claro' | 'vidrio' | 'borde'
 export default function Boton({ to, href, onClick, type = 'button', variante = 'lima', children }) {
   const clase = `boton boton--${variante}`;
   const contenido = (
     <>
       <span>{children}</span>
-      <Icono nombre="flecha" tamano={18} />
+      <span className="boton__circulo">
+        <Icono nombre="diagonal" tamano={16} />
+      </span>
     </>
   );
   if (to)

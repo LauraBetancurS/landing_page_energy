@@ -19,18 +19,11 @@ export default function Hero() {
           ahorro, sin inversión inicial.
         </p>
         <div className="hero__acciones">
-          <Boton to="/diagnostico">Descubra cuánto está perdiendo</Boton>
-          <Boton href="#solucion" variante="vidrio">
-            Cómo funciona
+          <Boton to="/diagnostico" variante="vidrio">
+            Descubra cuánto está perdiendo
           </Boton>
         </div>
       </div>
-      <a href="#que-hacemos" className="hero__bajar">
-        Siga bajando
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </a>
     </section>
   );
 }

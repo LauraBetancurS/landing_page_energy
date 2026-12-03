@@ -130,7 +130,7 @@ export default function Diagnostico() {
           )}
           <div className="formulario__acciones">
             <Boton type="submit">Ver mi diagnóstico</Boton>
-            <Boton onClick={cargarEjemplo} variante="gris">
+            <Boton onClick={cargarEjemplo} variante="borde">
               Cargar facturas de ejemplo
             </Boton>
           </div>

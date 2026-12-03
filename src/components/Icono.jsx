@@ -1,6 +1,21 @@
 // Íconos de trazo, 24×24. Uso: <Icono nombre="flecha" />
 const TRAZOS = {
   flecha: <path d="M5 12h14M13 6l6 6-6 6" />,
+  diagonal: <path d="M7 17 17 7M8 7h9v9" />,
+  mas: <path d="M12 5v14M5 12h14" />,
+  check: <path d="m5 12 5 5 9-10" />,
+  planta: (
+    <>
+      <path d="M3 21V10l5 3V10l5 3V6h4l1 15z" />
+      <path d="M3 21h18" />
+    </>
+  ),
+  foco: (
+    <>
+      <path d="M9 18h6M10 21h4" />
+      <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" />
+    </>
+  ),
   factura: (
     <>
       <path d="M6 3h12v18l-3-2-3 2-3-2-3 2z" />

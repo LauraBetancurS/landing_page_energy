@@ -37,14 +37,15 @@ src/
 
 ## Diseño
 
-- Tipografías: **Satoshi** (Fontshare) para todo e **Instrument Serif** en cursiva para resaltar palabras (`<em className="serif">`). Se cargan en `index.html`.
+- Estructura y estilo inspirados en la plantilla de Framer **Solarify**: tarjetas redondeadas, botones píldora con flecha en círculo, pestañas, servicios sobre fondo oscuro, pasos, preguntas frecuentes y pie con foto.
+- Tipografías: **Satoshi** para todo, servida desde `public/fonts/` (`@font-face` en `src/index.css`), e **Instrument Serif** en cursiva para resaltar palabras (`<em className="serif">`), desde Google Fonts.
 - Colores (variables en `src/index.css`): lima `#DFFF5B`, hueso `#FAFBF7`, carbón `#222222`.
-- Botones con la esquina recortada (`components/Boton.jsx`) y etiquetas de sección con cuadrito (`components/Etiqueta.jsx`).
-- Imágenes en `src/assets/`: `banner.jpg`, `logo.svg`, `logo-icono.svg`.
+- Botones píldora (`components/Boton.jsx`), etiquetas de sección con punto lima (`components/Etiqueta.jsx`) y gráfica de puntos (`components/Puntos.jsx`).
+- Imágenes en `src/assets/`: `banner.jpg`, `logo.svg` (blanco), `logo-oscuro.svg`, `logo-icono.svg`.
 
 ## Pendientes
 
-- Fotos propias para las filas de la solución (hoy: maquetas en HTML y el banner).
+- Fotos propias: hoy todas las tarjetas usan recortes del banner.
 - Gráfica del cobro mes a mes en `Resultado.jsx`.
 - Qué pasa al tocar "Quiero la visita del ingeniero".
 - El motor fue pensado para 12 facturas: con 5, el ahorro es el promedio de esos meses.

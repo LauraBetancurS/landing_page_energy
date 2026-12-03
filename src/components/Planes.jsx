@@ -1,4 +1,5 @@
 import { pesos } from '../lib/formato.js';
+import Icono from './Icono.jsx';
 
 // Las tres etapas del plan vigente (empresa/idea.md del repo de la hackathon).
 // Si recibe `ahorroMensual`, muestra cuánto se queda el cliente en cada etapa.
@@ -6,9 +7,9 @@ const ETAPAS = [
   {
     numero: '01',
     nombre: 'Pago de la instalación',
-    cuando: 'Mes 3 hasta saldar el equipo · ~6 a 8 meses',
+    cuando: 'Mes 3 hasta saldar el equipo',
     paga: 0.8,
-    detalle: 'El 80 % del ahorro paga el banco, el medidor y el ingeniero. No hay inversión inicial.',
+    detalle: 'El 80 % del ahorro paga el banco, el medidor y el ingeniero. Sin inversión inicial.',
   },
   {
     numero: '02',
@@ -32,8 +33,10 @@ export default function Planes({ ahorroMensual }) {
       {ETAPAS.map((e) => (
         <article key={e.nombre} className="plan">
           <div className="plan__cabeza">
-            <span className="mono">{e.numero}</span>
-            <span className="mono">{e.cuando}</span>
+            <span className="paso">
+              Etapa <span>{e.numero}</span>
+            </span>
+            <span className="plan__cuando">{e.cuando}</span>
           </div>
           <h3>{e.nombre}</h3>
           <p className="plan__cifra">
@@ -44,7 +47,10 @@ export default function Planes({ ahorroMensual }) {
           {ahorroMensual > 0 && (
             <p className="plan__cliente">≈ {pesos((1 - e.paga) * ahorroMensual)} al mes</p>
           )}
-          <p className="plan__detalle">{e.detalle}</p>
+          <p className="plan__detalle">
+            <Icono nombre="check" tamano={18} />
+            {e.detalle}
+          </p>
         </article>
       ))}
     </div>
