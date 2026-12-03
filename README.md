@@ -51,8 +51,7 @@ src/
 ## Pendientes
 
 - **Leer las facturas de verdad.** Hoy el cliente sube sus 5 facturas (fotos o PDF), ve la pantalla "Ejecutando diagnóstico…" y el resultado se calcula con facturas de ejemplo (`src/lib/leerFacturas.js`). Para la versión real hace falta un servidor que mande las imágenes a una IA con visión y devuelva los datos de cada factura; la clave de la IA no puede ir en el navegador.
-- **Llenar los planes A y B** en `src/components/Planes.jsx` (nombre, cuándo aplica, porcentaje que se queda la empresa y detalle).
 - Fotos propias: hoy todas las tarjetas usan recortes del banner.
 - Gráfica del cobro mes a mes en `Resultado.jsx`.
-- Qué pasa al tocar "Quiero la visita del ingeniero".
+- Qué pasa al tocar "Quiero la visita del ingeniero": según la guía de diseño, un formulario con horarios y contacto (la visita cuesta $1,5 M y se descuenta si firma).
 - El motor fue pensado para 12 facturas: con 5, el ahorro es el promedio de esos meses.

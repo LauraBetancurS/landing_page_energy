@@ -83,7 +83,7 @@ export default function Resultado() {
           <div className="contenedor">
             <div className="plan__encabezado">
               <div>
-                <Etiqueta>Sus planes</Etiqueta>
+                <Etiqueta>Su plan</Etiqueta>
                 <h2 className="titulo-medio">
                   Así lo paga <em className="resalte">con su ahorro.</em>
                 </h2>
@@ -94,8 +94,12 @@ export default function Resultado() {
             </div>
             <Planes ahorroMensual={ahorroMensual} />
             <div className="formulario__acciones">
-              {/* TODO: siguiente paso: pedir la visita del ingeniero o formulario de contacto */}
+              {/* TODO: siguiente paso: formulario para pedir la visita (horarios y contacto) */}
               <Boton variante="oscuro">Quiero la visita del ingeniero</Boton>
+              <p className="texto-suave visita__nota">
+                La visita cuesta $1,5 M y se descuenta si firma. El ingeniero mide en su planta y le presenta la
+                propuesta: banco, costo y plan de 36 meses.
+              </p>
             </div>
           </div>
         </section>

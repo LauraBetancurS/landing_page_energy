@@ -338,3 +338,4 @@ input:focus { outline: 2px solid var(--carbon); outline-offset: -1px; }
 @media (prefers-reduced-motion: reduce) { .carga__puntos, .carga__pasos li.actual .carga__marca { animation: none; } }
 
 .planes__nota { margin-top: 16px; color: var(--gris-texto); font-size: 0.95rem; }
+.visita__nota { font-size: 0.95rem; max-width: 56ch; }

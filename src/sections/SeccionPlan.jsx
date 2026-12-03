@@ -10,11 +10,12 @@ export default function SeccionPlan() {
           <div>
             <Etiqueta>El plan</Etiqueta>
             <h2 className="titulo-medio">
-              Dos planes. <span className="resalte">Se pagan con su ahorro.</span>
+              Un solo plan. <span className="resalte">Se paga con su ahorro.</span>
             </h2>
           </div>
           <p className="texto-suave">
-            Sin inversión inicial: elija el plan que mejor se ajuste a su empresa.
+            Sin inversión inicial. Una parte del ahorro paga el equipo y, desde el primer mes de
+            ahorro, su empresa ya se queda con dinero que antes perdía.
           </p>
         </Revelar>
         <Planes />
