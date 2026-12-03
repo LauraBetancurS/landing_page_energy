@@ -1,0 +1,81 @@
+/* Estilos base. Paleta provisional: azul marino, gris acero y acento verde azulado. */
+:root {
+  --azul: #0b2545;
+  --acero: #5c6b7a;
+  --acento: #13b5a6;
+  --acento-oscuro: #0e8f84;
+  --fondo: #ffffff;
+  --fondo-alterno: #f3f6f8;
+  --texto: #1b2733;
+  --borde: #dde3e8;
+  --error: #c0392b;
+  --leve: #d68910;
+  --radio: 12px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { color: var(--azul); line-height: 1.2; }
+a { color: var(--acento-oscuro); }
+
+.contenedor { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.seccion { padding: 64px 0; }
+.seccion--alterna { background: var(--fondo-alterno); }
+
+/* Encabezado */
+.encabezado { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--borde); }
+.encabezado__fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; flex-wrap: wrap; }
+.marca { font-weight: 700; color: var(--azul); text-decoration: none; }
+.nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.nav a:not(.boton) { color: var(--texto); text-decoration: none; }
+
+/* Botones */
+.boton { display: inline-block; padding: 12px 20px; border-radius: 999px; font-weight: 600; text-decoration: none; border: 2px solid transparent; cursor: pointer; font-size: 1rem; }
+.boton--primario { background: var(--acento); color: #fff; }
+.boton--primario:hover { background: var(--acento-oscuro); }
+.boton--secundario { background: transparent; color: var(--azul); border-color: var(--azul); }
+
+/* Hero: reemplazar el degradado por la imagen del banner (src/assets/banner.jpg) */
+.hero { background: linear-gradient(120deg, var(--azul) 0%, #13315c 60%, var(--acento-oscuro) 100%); color: #fff; padding: 96px 0; }
+.hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.25rem); max-width: 720px; margin: 0 0 16px; }
+.hero__bajada { font-size: 1.15rem; max-width: 620px; opacity: 0.9; }
+.hero__acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.hero .boton--secundario { color: #fff; border-color: #fff; }
+
+/* Tarjetas y rejillas */
+.tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio); padding: 24px; }
+.rejilla, .planes, .cifras, .pasos { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 24px 0; }
+.pasos { list-style: none; padding: 0; }
+.paso__numero { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--acento); color: #fff; font-weight: 700; }
+.cifra strong { display: block; font-size: 1.75rem; color: var(--azul); }
+.cifra span { color: var(--acero); }
+.plan__cuando { color: var(--acero); font-size: 0.9rem; }
+.plan__cifra strong { color: var(--acento-oscuro); font-size: 1.25rem; }
+.plan__cifra-cliente { font-weight: 700; color: var(--azul); }
+
+.llamado { background: var(--azul); color: #fff; text-align: center; }
+.llamado h2 { color: #fff; }
+
+/* Formulario */
+.formulario { display: grid; gap: 16px; margin-top: 24px; }
+.formulario fieldset { display: grid; gap: 12px; }
+.formulario legend { font-weight: 700; color: var(--azul); padding: 0 8px; }
+.campos { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+label { display: grid; gap: 4px; font-size: 0.9rem; color: var(--acero); }
+input { padding: 10px 12px; border: 1px solid var(--borde); border-radius: 8px; font-size: 1rem; }
+.mensaje--error { color: var(--error); font-weight: 600; }
+
+/* Resultado */
+.etiqueta { color: var(--acero); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
+.veredicto--si { color: var(--acento-oscuro); }
+.veredicto--leve { color: var(--leve); }
+.veredicto--no { color: var(--acero); }
+.veredicto__frase { font-size: 1.15rem; max-width: 760px; }
+.tabla { width: 100%; border-collapse: collapse; margin-top: 24px; display: block; overflow-x: auto; }
+.tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+
+.pie { padding: 32px 0; color: var(--acero); font-size: 0.9rem; border-top: 1px solid var(--borde); }
