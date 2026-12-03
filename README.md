@@ -7,7 +7,10 @@ Landing y diagnóstico del Equipo 3 (Tanque de Pensamiento en Energía, Universi
 1. **Landing** (`/`): explica el problema (cobro por energía reactiva), la solución, cómo funciona y el plan.
 2. **Diagnostica tu empresa**: botón en el encabezado, el hero y la sección final.
 3. **Diagnóstico** (`/diagnostico`): datos de la empresa y sus últimas 5 facturas. Hay un botón para cargar facturas de ejemplo.
-4. **Resultado** (`/resultado`): veredicto, cifras, cobro mes a mes y, si le conviene, el plan con sus propias cifras.
+4. **Resultado** (`/resultado`): el veredicto es el título ("Sí necesita corrección") y justo debajo va el botón "Quiero la visita del ingeniero". Después, cifras, cobro mes a mes y, si le conviene, el plan con sus propias cifras.
+5. **Registro** (`/registro`): el cliente crea su cuenta y pide la visita; la empresa y la ciudad vienen del diagnóstico. Al enviar queda con la sesión abierta y pasa al tablero.
+6. **Iniciar sesión** (`/ingresar`): botón de la barra. Lleva al tablero.
+7. **Tablero** (`/tablero`): monitoreo de la planta. Ahora (factor de potencia, kW, kVAr y pasos del banco, cada 3 s), alertas activas, gráfica y tabla de la última hora con el límite 0,89, cumplimiento del mes e historial de alertas. Sin sesión, manda a `/ingresar`.
 
 ## Correrlo
 
@@ -23,15 +26,16 @@ Abra `http://localhost:5173`.
 ```text
 src/
   App.jsx                rutas
-  context/               estado del diagnóstico entre páginas
+  context/               estado del diagnóstico y sesión del cliente (sessionStorage)
   components/            Encabezado, PieDePagina, Planes
   sections/              secciones de la landing (Hero, Problema, Solucion, ComoFunciona, SeccionPlanes, LlamadoDiagnostico)
-  pages/                 Landing, Diagnostico, Resultado
+  pages/                 Landing, Diagnostico, Resultado, Registro, Ingresar, Tablero
   lib/
     energia/             motor de cálculo, traído del prototipo del equipo (no cambiar la lógica)
     diagnostico.js       conecta el formulario con el motor
     facturasEjemplo.js   5 facturas de demo
     formato.js           pesos, números y porcentajes
+    plantaDemo.js        lecturas simuladas de una planta para el tablero
   index.css              estilos y paleta (variables en :root)
 ```
 
@@ -50,9 +54,8 @@ src/
 
 ## Pendientes
 
-- **Iniciar sesión y tablero.** El botón "Iniciar sesión" de la barra lleva a `/ingresar` (demo: cualquier correo y contraseña entran) y de ahí a `/tablero`, que todavía es una página provisional. Falta conectar la autenticación real y construir el tablero (factor de potencia en vivo, alertas, cumplimiento del mes).
+- **Cuentas y datos reales.** El registro, el inicio de sesión y el tablero son una demo: la sesión vive en el navegador (`src/context/SesionContext.jsx`), cualquier correo y contraseña entran y el tablero muestra una planta simulada (`src/lib/plantaDemo.js`). Falta un servidor con autenticación, guardar la solicitud de visita y avisar al equipo, y conectar las lecturas del medidor.
 - **Leer las facturas de verdad.** Hoy el cliente sube sus 5 facturas (fotos o PDF), ve la pantalla "Ejecutando diagnóstico…" y el resultado se calcula con facturas de ejemplo (`src/lib/leerFacturas.js`). Para la versión real hace falta un servidor que mande las imágenes a una IA con visión y devuelva los datos de cada factura; la clave de la IA no puede ir en el navegador.
 - Fotos propias: hoy todas las tarjetas usan recortes del banner.
 - Gráfica del cobro mes a mes en `Resultado.jsx`.
-- Qué pasa al tocar "Quiero la visita del ingeniero": según la guía de diseño, un formulario con horarios y contacto (la visita cuesta $1,5 M y se descuenta si firma).
 - El motor fue pensado para 12 facturas: con 5, el ahorro es el promedio de esos meses.

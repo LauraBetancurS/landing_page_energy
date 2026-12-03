@@ -1,17 +1,22 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import banner from '../assets/banner.jpg';
 import Boton from '../components/Boton.jsx';
 import Etiqueta from '../components/Etiqueta.jsx';
+import { useSesion } from '../context/SesionContext.jsx';
 
 // Inicio de sesión de clientes. DEMO: no valida contra ningún servidor; cualquier correo y
 // contraseña llevan al tablero. TODO: conectar con la autenticación real.
 export default function Ingresar() {
   const navigate = useNavigate();
+  const { iniciarSesion } = useSesion();
   const [datos, setDatos] = useState({ correo: '', clave: '' });
 
   const enviar = (e) => {
     e.preventDefault();
+    // DEMO: el nombre sale del correo y la planta es la de ejemplo.
+    const nombre = datos.correo.split('@')[0].replace(/[._-]+/g, ' ');
+    iniciarSesion({ correo: datos.correo, nombre, empresa: 'Planta de ejemplo', ciudad: 'Cali' });
     navigate('/tablero');
   };
 
@@ -50,6 +55,9 @@ export default function Ingresar() {
             />
           </label>
           <Boton type="submit">Ingresar a mi tablero</Boton>
+          <p className="texto-suave ingreso__alterno">
+            ¿Aún no es cliente? <Link to="/diagnostico">Haga su diagnóstico gratis</Link>
+          </p>
           <p className="nota-demo">Versión de demostración: cualquier correo y contraseña lo llevan al tablero.</p>
         </form>
       </div>

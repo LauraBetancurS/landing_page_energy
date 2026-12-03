@@ -22,18 +22,25 @@ export default function Resultado() {
     <>
       <section className="pagina">
         <div className="contenedor">
-          <div className="pagina__cabeza">
-            <div>
-              <Etiqueta>{empresa?.razonSocial || 'Su diagnóstico'}</Etiqueta>
-              <h1>
-                Su <em className="resalte">diagnóstico</em>
-              </h1>
-            </div>
-            <div>
-              <p className={`veredicto veredicto--${veredicto}`}>● {TITULO_VEREDICTO[veredicto]}</p>
-            </div>
+          {/* Lo primero que ve: el veredicto como título y, si conviene, el botón para pedir la visita. */}
+          <div className="resultado__cabeza">
+            <Etiqueta>
+              Su diagnóstico{empresa?.razonSocial ? ` · ${empresa.razonSocial}` : ''}
+            </Etiqueta>
+            <h1 className={`veredicto-titulo veredicto-titulo--${veredicto}`}>
+              <span className="veredicto-titulo__punto" aria-hidden="true" />
+              {TITULO_VEREDICTO[veredicto]}
+            </h1>
+            <p className="veredicto__frase">{frase}</p>
+            {veredicto !== 'no' && (
+              <div className="resultado__accion">
+                <Boton to="/registro">Quiero la visita del ingeniero</Boton>
+                <p className="texto-suave">
+                  El ingeniero mide en su planta y le presenta la propuesta: banco, costo y plan de 36 meses.
+                </p>
+              </div>
+            )}
           </div>
-          <p className="veredicto__frase">{frase}</p>
 
           <div className="resultado__cifras">
             <article className="cifra">
@@ -94,12 +101,9 @@ export default function Resultado() {
             </div>
             <Planes ahorroMensual={ahorroMensual} />
             <div className="formulario__acciones">
-              {/* TODO: siguiente paso: formulario para pedir la visita (horarios y contacto) */}
-              <Boton variante="oscuro">Quiero la visita del ingeniero</Boton>
-              <p className="texto-suave visita__nota">
-                La visita cuesta $1,5 M y se descuenta si firma. El ingeniero mide en su planta y le presenta la
-                propuesta: banco, costo y plan de 36 meses.
-              </p>
+              <Boton to="/registro" variante="oscuro">
+                Quiero la visita del ingeniero
+              </Boton>
             </div>
           </div>
         </section>

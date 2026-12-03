@@ -4,12 +4,14 @@ import logo from '../assets/logo.svg';
 import logoOscuro from '../assets/logo-oscuro.svg';
 import Boton from './Boton.jsx';
 import Icono from './Icono.jsx';
+import { useSesion } from '../context/SesionContext.jsx';
 
 // En la landing empieza transparente sobre el banner; al bajar se vuelve blanco y lo acompaña.
 // En las demás páginas siempre es blanco.
 export default function Encabezado() {
   const { pathname } = useLocation();
   const enLanding = pathname === '/';
+  const { usuario } = useSesion();
   const [bajo, setBajo] = useState(false);
 
   useEffect(() => {
@@ -35,9 +37,10 @@ export default function Encabezado() {
           <a href="/#preguntas">Preguntas</a>
         </nav>
         <div className="encabezado__acciones">
-          <Link to="/ingresar" className="sesion">
+          {/* Con sesión abierta lleva directo al tablero. */}
+          <Link to={usuario ? '/tablero' : '/ingresar'} className="sesion">
             <Icono nombre="usuario" tamano={18} />
-            <span>Iniciar sesión</span>
+            <span>{usuario ? 'Mi tablero' : 'Iniciar sesión'}</span>
           </Link>
           <Boton to="/diagnostico">Diagnóstico gratis</Boton>
         </div>
