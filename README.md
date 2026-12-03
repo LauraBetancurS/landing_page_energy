@@ -1,4 +1,4 @@
-# Landing: energía reactiva
+# FactorUno · landing
 
 Landing y diagnóstico del Equipo 3 (Tanque de Pensamiento en Energía, Universidad Icesi, 2026). SPA en React + JavaScript con Vite.
 
@@ -35,10 +35,16 @@ src/
   index.css              estilos y paleta (variables en :root)
 ```
 
+## Diseño
+
+- Tipografías: **Satoshi** (Fontshare) para todo e **Instrument Serif** en cursiva para resaltar palabras (`<em className="serif">`). Se cargan en `index.html`.
+- Colores (variables en `src/index.css`): lima `#DFFF5B`, hueso `#FAFBF7`, carbón `#222222`.
+- Botones con la esquina recortada (`components/Boton.jsx`) y etiquetas de sección con cuadrito (`components/Etiqueta.jsx`).
+- Imágenes en `src/assets/`: `banner.jpg`, `logo.svg`, `logo-icono.svg`.
+
 ## Pendientes
 
-- Nombre, logo y paleta de la marca (`Encabezado.jsx`, variables de `index.css`).
-- Imagen del banner en `src/assets/banner.jpg` y usarla en `.hero`.
+- Fotos propias para las filas de la solución (hoy: maquetas en HTML y el banner).
 - Gráfica del cobro mes a mes en `Resultado.jsx`.
 - Qué pasa al tocar "Quiero la visita del ingeniero".
 - El motor fue pensado para 12 facturas: con 5, el ahorro es el promedio de esos meses.

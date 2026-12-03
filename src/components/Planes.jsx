@@ -4,20 +4,23 @@ import { pesos } from '../lib/formato.js';
 // Si recibe `ahorroMensual`, muestra cuánto se queda el cliente en cada etapa.
 const ETAPAS = [
   {
+    numero: '01',
     nombre: 'Pago de la instalación',
-    cuando: 'Mes 3 hasta pagar el banco (~6 a 8 meses)',
+    cuando: 'Mes 3 hasta saldar el equipo · ~6 a 8 meses',
     paga: 0.8,
-    detalle: 'El 80 % del ahorro paga el banco, el medidor y el ingeniero. Usted no pone plata.',
+    detalle: 'El 80 % del ahorro paga el banco, el medidor y el ingeniero. No hay inversión inicial.',
   },
   {
+    numero: '02',
     nombre: 'Servicio',
     cuando: 'Hasta el mes 36',
     paga: 0.25,
     detalle: 'Monitoreo en vivo, mantenimiento y garantía de que el cobro no vuelve.',
   },
   {
-    nombre: 'Renovación (opcional)',
-    cuando: 'Cada año después del mes 36',
+    numero: '03',
+    nombre: 'Renovación',
+    cuando: 'Opcional · cada año',
     paga: 0.1,
     detalle: 'Monitoreo, soporte y garantía. Mínimo $400.000 al mes.',
   },
@@ -27,16 +30,21 @@ export default function Planes({ ahorroMensual }) {
   return (
     <div className="planes">
       {ETAPAS.map((e) => (
-        <article key={e.nombre} className="tarjeta plan">
+        <article key={e.nombre} className="plan">
+          <div className="plan__cabeza">
+            <span className="mono">{e.numero}</span>
+            <span className="mono">{e.cuando}</span>
+          </div>
           <h3>{e.nombre}</h3>
-          <p className="plan__cuando">{e.cuando}</p>
           <p className="plan__cifra">
-            Usted se queda con el <strong>{Math.round((1 - e.paga) * 100)} %</strong> del ahorro
+            {Math.round((1 - e.paga) * 100)}
+            <span>%</span>
           </p>
+          <p className="plan__leyenda">del ahorro se queda en su empresa</p>
           {ahorroMensual > 0 && (
-            <p className="plan__cifra-cliente">≈ {pesos((1 - e.paga) * ahorroMensual)} al mes</p>
+            <p className="plan__cliente">≈ {pesos((1 - e.paga) * ahorroMensual)} al mes</p>
           )}
-          <p>{e.detalle}</p>
+          <p className="plan__detalle">{e.detalle}</p>
         </article>
       ))}
     </div>

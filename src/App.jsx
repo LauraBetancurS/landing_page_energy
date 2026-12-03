@@ -9,7 +9,11 @@ import Resultado from './pages/Resultado.jsx';
 // Flujo: Landing → Diagnóstico (5 facturas) → Resultado → Planes (dentro de Resultado).
 export default function App() {
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]); // cada página empieza arriba
+  // Cada página empieza arriba. Con llaves: en Chromium reciente scrollTo devuelve una promesa
+  // y React la tomaría como función de limpieza.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>

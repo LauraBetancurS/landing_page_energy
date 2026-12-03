@@ -1,24 +1,36 @@
-import { Link } from 'react-router-dom';
+import banner from '../assets/banner.jpg';
+import Boton from '../components/Boton.jsx';
 
-// Banner principal. La imagen va en src/assets/banner.jpg (ver README).
 export default function Hero() {
   return (
     <section className="hero">
+      <img className="hero__imagen" src={banner} alt="" />
+      <div className="hero__velo" />
       <div className="contenedor hero__contenido">
-        <h1>Su empresa está pagando una multa que no tiene por qué pagar</h1>
+        <p className="pildora">
+          <span className="pildora__punto" /> Diagnóstico gratis en 5 minutos
+        </p>
+        <h1>
+          La energía reactiva le está costando millones.{' '}
+          <em className="serif">Es hora de recuperarlos.</em>
+        </h1>
         <p className="hero__bajada">
-          El cobro por energía reactiva llega en su factura cada mes. Lo eliminamos con un banco de
-          condensadores que se paga con su propio ahorro: usted no invierte un peso.
+          Eliminamos el cobro por energía reactiva de su factura y la solución se paga con el mismo
+          ahorro, sin inversión inicial.
         </p>
         <div className="hero__acciones">
-          <Link to="/diagnostico" className="boton boton--primario">
-            Diagnostica tu empresa gratis
-          </Link>
-          <a href="#solucion" className="boton boton--secundario">
+          <Boton to="/diagnostico">Descubra cuánto está perdiendo</Boton>
+          <Boton href="#solucion" variante="vidrio">
             Cómo funciona
-          </a>
+          </Boton>
         </div>
       </div>
+      <a href="#que-hacemos" className="hero__bajar">
+        Siga bajando
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </a>
     </section>
   );
 }

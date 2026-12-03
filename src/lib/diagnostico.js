@@ -34,7 +34,9 @@ export function calcularDiagnostico(facturasForm, horasOperacion) {
   const viabilidad = evaluarViabilidad(deuda, r.valor.ahorroMensual, PARAMETROS_V1.plan);
 
   // El motor habla de "el último año" (pensado para 12 facturas); aquí son las que subió el cliente.
-  const frase = r.valor.frase.replace('En el último año', `En sus últimas ${facturas.length} facturas`);
+  const frase = r.valor.frase
+    .replace('En el último año', `En sus últimas ${facturas.length} facturas`)
+    .replace('sin invertir: el banco se paga con el mismo ahorro', 'sin inversión inicial: el banco se paga con el mismo ahorro');
 
   return { ok: true, valor: { ...r.valor, frase, deuda, viabilidad }, avisos: r.avisos };
 }

@@ -1,20 +1,22 @@
 import Hero from '../sections/Hero.jsx';
+import QueHacemos from '../sections/QueHacemos.jsx';
 import Problema from '../sections/Problema.jsx';
 import Solucion from '../sections/Solucion.jsx';
-import ComoFunciona from '../sections/ComoFunciona.jsx';
-import SeccionPlanes from '../sections/SeccionPlanes.jsx';
-import LlamadoDiagnostico from '../sections/LlamadoDiagnostico.jsx';
+import SeccionPlan from '../sections/SeccionPlan.jsx';
+import Beneficios from '../sections/Beneficios.jsx';
+import LlamadoFinal from '../sections/LlamadoFinal.jsx';
 
-// Landing: explica y convence. Termina en "Diagnostica tu empresa".
+// Landing: explica y convence. Todo lleva a "Diagnóstico gratis".
 export default function Landing() {
   return (
     <>
       <Hero />
+      <QueHacemos />
       <Problema />
       <Solucion />
-      <ComoFunciona />
-      <SeccionPlanes />
-      <LlamadoDiagnostico />
+      <SeccionPlan />
+      <Beneficios />
+      <LlamadoFinal />
     </>
   );
 }

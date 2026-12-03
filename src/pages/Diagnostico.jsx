@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom';
 import { useDiagnostico } from '../context/DiagnosticoContext.jsx';
 import { facturasEjemplo } from '../lib/facturasEjemplo.js';
 import { calcularDiagnostico } from '../lib/diagnostico.js';
+import Boton from '../components/Boton.jsx';
+import Etiqueta from '../components/Etiqueta.jsx';
 
 const NUM_FACTURAS = 5;
 
@@ -59,17 +61,24 @@ export default function Diagnostico() {
   };
 
   return (
-    <section className="seccion">
+    <section className="pagina">
       <div className="contenedor">
-        <h1>Diagnostica tu empresa</h1>
-        <p>Ingresa los datos de tus últimas {NUM_FACTURAS} facturas de energía. Es gratis.</p>
-        <button type="button" className="boton boton--secundario" onClick={cargarEjemplo}>
-          Cargar facturas de ejemplo
-        </button>
+        <div className="pagina__cabeza">
+          <div>
+            <Etiqueta>Diagnóstico gratis</Etiqueta>
+            <h1>
+              Diagnostique su <em className="serif">empresa</em>
+            </h1>
+          </div>
+          <p className="texto-suave">
+            Ingrese los datos de sus últimas {NUM_FACTURAS} facturas de energía. En minutos sabrá cuánto
+            paga por energía reactiva y cuánto ahorraría.
+          </p>
+        </div>
 
         <form onSubmit={enviar} className="formulario">
           <fieldset className="tarjeta">
-            <legend>Tu empresa</legend>
+            <legend>Su empresa</legend>
             <label>
               Razón social
               <input
@@ -94,7 +103,9 @@ export default function Diagnostico() {
 
           {facturas.map((f, i) => (
             <fieldset key={i} className="tarjeta">
-              <legend>Factura {i + 1}</legend>
+              <legend>
+                <span className="mono">{String(i + 1).padStart(2, '0')}</span>Factura {i + 1}
+              </legend>
               <div className="campos">
                 {CAMPOS_FACTURA.map((c) => (
                   <label key={c.name}>
@@ -117,9 +128,12 @@ export default function Diagnostico() {
               {error}
             </p>
           )}
-          <button type="submit" className="boton boton--primario">
-            Ver mi diagnóstico
-          </button>
+          <div className="formulario__acciones">
+            <Boton type="submit">Ver mi diagnóstico</Boton>
+            <Boton onClick={cargarEjemplo} variante="gris">
+              Cargar facturas de ejemplo
+            </Boton>
+          </div>
         </form>
       </div>
     </section>
