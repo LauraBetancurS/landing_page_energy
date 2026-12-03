@@ -40,7 +40,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 
 .resalte { color: var(--gris-resalte); font-style: normal; }
-.seccion--oscura .resalte, .llamado .resalte, .pie .resalte, .maqueta .resalte, .bento__destacada .resalte, .hero .resalte { color: var(--lima); }
+.seccion--oscura .resalte, .visual--oscuro .resalte, .llamado .resalte, .pie .resalte, .maqueta .resalte, .bento__destacada .resalte, .hero .resalte { color: var(--lima); }
 .mono { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gris-texto); font-weight: 500; }
 .lima { color: var(--lima); }
 
@@ -291,3 +291,13 @@ input:focus { outline: 2px solid var(--carbon); outline-offset: -1px; }
 .tabla th { text-align: left; padding: 12px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris-texto); font-weight: 500; border-bottom: 1px solid var(--carbon); }
 .tabla td { padding: 14px 12px; border-bottom: 1px solid var(--gris-2); white-space: nowrap; }
 .volver { display: inline-block; margin: 32px 0 64px; color: var(--gris-texto); }
+
+/* ---------- Solución: filas apiladas (cada una se queda fija y la siguiente la tapa) ---------- */
+.visual__foto--tenue { opacity: 0.35; }
+.visual__frase { position: relative; max-width: 16ch; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.12; letter-spacing: -0.035em; font-weight: 500; color: var(--hueso); }
+.fila--apilada { background: var(--hueso); transform-origin: 50% 0; will-change: transform; }
+@media (min-width: 900px) and (min-height: 700px) {
+  .apilado__ranura { position: sticky; top: 84px; height: calc(100svh - 84px); }
+  .fila--apilada { height: 100%; min-height: 0; box-shadow: 0 -24px 48px -24px rgba(0, 0, 0, 0.18); }
+  .fila--apilada .fila__texto { overflow: hidden; }
+}

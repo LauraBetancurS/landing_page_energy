@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import banner from '../assets/banner.jpg';
 import Icono from '../components/Icono.jsx';
 import Revelar from '../components/Revelar.jsx';
@@ -63,9 +65,62 @@ const FILAS = [
     cierre: 'Detectamos un condensador que se daña antes de que aparezca en su factura. Si el cobro vuelve por nuestra culpa, lo pagamos.',
     visual: <VisualMonitoreo />,
   },
+  {
+    numero: '03',
+    titulo: 'Garantía',
+    bajada: 'Mantenimiento, soporte y un compromiso con dinero: el cobro no vuelve.',
+    capacidades: [
+      { icono: 'escudo', texto: 'Si el cobro vuelve por nuestra falla, lo pagamos' },
+      { icono: 'llave', texto: 'Mantenimiento preventivo incluido' },
+      { icono: 'moneda', texto: 'Se paga con una parte del ahorro' },
+    ],
+    cierre: 'Después del mes 36 puede renovar el servicio cada año, con un mínimo de $400.000 al mes.',
+    visual: (
+      <div className="visual visual--oscuro">
+        <img src={banner} alt="" className="visual__foto visual__foto--tenue" style={{ objectPosition: '6% center' }} />
+        <p className="visual__frase">
+          El banco es suyo. <span className="resalte">El riesgo de que vuelva el cobro, no.</span>
+        </p>
+      </div>
+    ),
+  },
 ];
 
+// Cada fila se queda fija arriba y la siguiente sube y la tapa; la de atrás se encoge un poco.
+function FilaApilada({ fila, indice, total, progreso }) {
+  const inicio = indice / total;
+  const escala = useTransform(progreso, [inicio, 1], [1, 1 - (total - 1 - indice) * 0.05]);
+  const brillo = useTransform(progreso, [inicio, 1], [1, 1 - (total - 1 - indice) * 0.25]);
+  const filtro = useTransform(brillo, (b) => `brightness(${b})`);
+  return (
+    <div className="apilado__ranura">
+      <motion.article className="fila fila--apilada" style={{ scale: escala, filter: filtro }}>
+        <div className="fila__visual">{fila.visual}</div>
+        <div className="fila__texto">
+          <p className="mono">{fila.numero}</p>
+          <h3>{fila.titulo}</h3>
+          <p className="fila__bajada">{fila.bajada}</p>
+          <p className="mono fila__rotulo">Incluye:</p>
+          <ul className="capacidades">
+            {fila.capacidades.map((c) => (
+              <li key={c.texto}>
+                <span className="chip-icono">
+                  <Icono nombre={c.icono} />
+                </span>
+                {c.texto}
+              </li>
+            ))}
+          </ul>
+          <p className="fila__cierre">{fila.cierre}</p>
+        </div>
+      </motion.article>
+    </div>
+  );
+}
+
 export default function Solucion() {
+  const contenedor = useRef(null);
+  const { scrollYProgress } = useScroll({ target: contenedor, offset: ['start start', 'end end'] });
   return (
     <section id="solucion" className="solucion">
       <div className="contenedor">
@@ -73,28 +128,11 @@ export default function Solucion() {
           Nuestra <span className="resalte">solución</span>
         </Revelar>
       </div>
-      {FILAS.map((f) => (
-        <article key={f.numero} className="fila">
-          <Revelar className="fila__visual">{f.visual}</Revelar>
-          <Revelar className="fila__texto" retraso={0.15}>
-            <p className="mono">{f.numero}</p>
-            <h3>{f.titulo}</h3>
-            <p className="fila__bajada">{f.bajada}</p>
-            <p className="mono fila__rotulo">Incluye:</p>
-            <ul className="capacidades">
-              {f.capacidades.map((c) => (
-                <li key={c.texto}>
-                  <span className="chip-icono">
-                    <Icono nombre={c.icono} />
-                  </span>
-                  {c.texto}
-                </li>
-              ))}
-            </ul>
-            <p className="fila__cierre">{f.cierre}</p>
-          </Revelar>
-        </article>
-      ))}
+      <div className="apilado" ref={contenedor}>
+        {FILAS.map((f, i) => (
+          <FilaApilada key={f.numero} fila={f} indice={i} total={FILAS.length} progreso={scrollYProgress} />
+        ))}
+      </div>
     </section>
   );
 }
