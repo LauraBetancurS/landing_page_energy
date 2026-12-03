@@ -1,29 +1,39 @@
+import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.svg';
 import logoOscuro from '../assets/logo-oscuro.svg';
 import Boton from './Boton.jsx';
 
-// En la landing flota transparente sobre el banner; en las demás páginas va sobre fondo claro.
+// En la landing empieza transparente sobre el banner; al bajar se vuelve blanco y lo acompaña.
+// En las demás páginas siempre es blanco.
 export default function Encabezado() {
   const { pathname } = useLocation();
-  const sobreBanner = pathname === '/';
+  const enLanding = pathname === '/';
+  const [bajo, setBajo] = useState(false);
+
+  useEffect(() => {
+    const revisar = () => setBajo(window.scrollY > 40);
+    revisar();
+    window.addEventListener('scroll', revisar, { passive: true });
+    return () => window.removeEventListener('scroll', revisar);
+  }, []);
+
+  const transparente = enLanding && !bajo;
 
   return (
-    <header className={`encabezado ${sobreBanner ? 'encabezado--flotante' : ''}`}>
+    <header className={`encabezado ${transparente ? 'encabezado--transparente' : ''}`}>
       <div className="contenedor encabezado__fila">
         <Link to="/" className="marca" aria-label="FactorUno, inicio">
-          <img src={sobreBanner ? logo : logoOscuro} alt="FactorUno" width="124" height="31" />
+          <img src={transparente ? logo : logoOscuro} alt="FactorUno" width="124" height="31" />
         </Link>
         <nav className="nav" aria-label="Principal">
           <a href="/#que-hacemos">Qué hacemos</a>
-          <a href="/#beneficios">Beneficios</a>
+          <a href="/#diagnostico">Diagnóstico</a>
           <a href="/#solucion">Solución</a>
           <a href="/#plan">Plan</a>
           <a href="/#preguntas">Preguntas</a>
         </nav>
-        <Boton to="/diagnostico" variante={sobreBanner ? 'claro' : 'oscuro'}>
-          Diagnóstico gratis
-        </Boton>
+        <Boton to="/diagnostico">Diagnóstico gratis</Boton>
       </div>
     </header>
   );

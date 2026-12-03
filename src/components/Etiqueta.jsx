@@ -1,9 +1,4 @@
-// Píldora de sección con punto lima: ● Beneficios
+// Etiqueta de sección con el cuadrito lima: ■ Qué hacemos
 export default function Etiqueta({ children, claro = false }) {
-  return (
-    <p className={`etiqueta ${claro ? 'etiqueta--claro' : ''}`}>
-      <span className="etiqueta__punto" />
-      {children}
-    </p>
-  );
+  return <p className={`etiqueta ${claro ? 'etiqueta--claro' : ''}`}>{children}</p>;
 }

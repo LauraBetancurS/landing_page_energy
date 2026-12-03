@@ -26,7 +26,7 @@ export default function Resultado() {
             <div>
               <Etiqueta>{empresa?.razonSocial || 'Su diagnóstico'}</Etiqueta>
               <h1>
-                Su <em className="serif">diagnóstico</em>
+                Su <em className="resalte">diagnóstico</em>
               </h1>
             </div>
             <div>
@@ -85,7 +85,7 @@ export default function Resultado() {
               <div>
                 <Etiqueta>Su plan</Etiqueta>
                 <h2 className="titulo-medio">
-                  Así lo paga <em className="serif">con su ahorro.</em>
+                  Así lo paga <em className="resalte">con su ahorro.</em>
                 </h2>
               </div>
               <p className="texto-suave">

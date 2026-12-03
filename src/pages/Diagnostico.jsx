@@ -67,7 +67,7 @@ export default function Diagnostico() {
           <div>
             <Etiqueta>Diagnóstico gratis</Etiqueta>
             <h1>
-              Diagnostique su <em className="serif">empresa</em>
+              Diagnostique su <em className="resalte">empresa</em>
             </h1>
           </div>
           <p className="texto-suave">
@@ -130,7 +130,7 @@ export default function Diagnostico() {
           )}
           <div className="formulario__acciones">
             <Boton type="submit">Ver mi diagnóstico</Boton>
-            <Boton onClick={cargarEjemplo} variante="borde">
+            <Boton onClick={cargarEjemplo} variante="gris">
               Cargar facturas de ejemplo
             </Boton>
           </div>

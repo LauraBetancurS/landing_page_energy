@@ -37,10 +37,15 @@ src/
 
 ## Diseño
 
-- Estructura y estilo inspirados en la plantilla de Framer **Solarify**: tarjetas redondeadas, botones píldora con flecha en círculo, pestañas, servicios sobre fondo oscuro, pasos, preguntas frecuentes y pie con foto.
-- Tipografías: **Satoshi** para todo, servida desde `public/fonts/` (`@font-face` en `src/index.css`), e **Instrument Serif** en cursiva para resaltar palabras (`<em className="serif">`), desde Google Fonts.
+- Estilo de **Anode Energy** (anodeenergy.framer.website): banner con el texto abajo a la izquierda, botones con la esquina recortada, etiquetas con cuadrito lima, filas de solución con foto y panel gris, tarjeta destacada con panel de cifras.
+- Orden de la landing: banner → qué hacemos → diagnóstico → problema → solución → plan → beneficios → preguntas → llamado final.
+- Tipografía: solo **Satoshi**, servida desde `public/fonts/` (`@font-face` en `src/index.css`). Para resaltar palabras: `<span className="resalte">` (gris sobre fondo claro, lima sobre oscuro).
 - Colores (variables en `src/index.css`): lima `#DFFF5B`, hueso `#FAFBF7`, carbón `#222222`.
-- Botones píldora (`components/Boton.jsx`), etiquetas de sección con punto lima (`components/Etiqueta.jsx`) y gráfica de puntos (`components/Puntos.jsx`).
+- Animaciones con [`motion`](https://motion.dev):
+  - `components/BlurText.jsx`: componente de [React Bits](https://reactbits.dev/text-animations/blur-text) para el titular del banner (se le agregaron `as` y `startDelay`).
+  - `components/Revelar.jsx`: hace aparecer cada bloque al hacer scroll.
+  - Quien pidió menos movimiento en su sistema ve la página sin animaciones (`MotionConfig reducedMotion="user"` en `main.jsx`).
+- Encabezado: transparente sobre el banner; al bajar se vuelve blanco, acompaña el scroll y el logo pasa a `logo-oscuro.svg`.
 - Imágenes en `src/assets/`: `banner.jpg`, `logo.svg` (blanco), `logo-oscuro.svg`, `logo-icono.svg`.
 
 ## Pendientes

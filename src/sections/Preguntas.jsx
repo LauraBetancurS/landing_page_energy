@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Etiqueta from '../components/Etiqueta.jsx';
 import Icono from '../components/Icono.jsx';
+import Revelar from '../components/Revelar.jsx';
 
 const PREGUNTAS = [
   {
@@ -29,27 +30,28 @@ export default function Preguntas() {
   const [abierta, setAbierta] = useState(0);
 
   return (
-    <section id="preguntas" className="seccion">
-      <div className="contenedor contenedor--angosto">
-        <div className="cabeza-centrada">
+    <section id="preguntas" className="seccion seccion--alterna">
+      <div className="contenedor preguntas__rejilla">
+        <Revelar>
           <Etiqueta>Preguntas frecuentes</Etiqueta>
-          <h2 className="titulo-seccion">
-            Lo que suelen <em className="serif">preguntarnos</em>
+          <h2 className="titulo-medio">
+            Lo que suelen <span className="resalte">preguntarnos</span>
           </h2>
-        </div>
+        </Revelar>
         <div className="preguntas">
           {PREGUNTAS.map((q, i) => {
             const abierto = abierta === i;
             return (
-              <div key={q.p} className={`pregunta ${abierto ? 'pregunta--abierta' : ''}`}>
+              <Revelar key={q.p} className={`pregunta ${abierto ? 'pregunta--abierta' : ''}`} retraso={i * 0.06}>
                 <button type="button" aria-expanded={abierto} onClick={() => setAbierta(abierto ? -1 : i)}>
-                  {q.p}
+                  <span className="mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="pregunta__texto">{q.p}</span>
                   <span className="pregunta__icono">
                     <Icono nombre="mas" tamano={18} />
                   </span>
                 </button>
                 {abierto && <p>{q.r}</p>}
-              </div>
+              </Revelar>
             );
           })}
         </div>

@@ -2,93 +2,90 @@ import { useState } from 'react';
 import banner from '../assets/banner.jpg';
 import Etiqueta from '../components/Etiqueta.jsx';
 import Icono from '../components/Icono.jsx';
+import Revelar from '../components/Revelar.jsx';
 
 // Cifras de empresa/idea.md (repo de la hackathon), con sus fuentes allí.
-const FILAS = [
+const DIAPOSITIVAS = [
   {
-    rotulo: 'Resolución CREG 015 de 2018',
-    titulo: 'Umbral de cobro',
-    cifra: '50 %',
-    nota: 'de reactiva sobre la activa',
-    texto: 'Cada hora en que la energía reactiva pasa del 50 % de la activa, ese exceso se cobra en su factura.',
-    posicion: '85% center',
+    titulo: 'Una planta típica en Cali',
+    posicion: '8% center',
+    datos: [
+      ['kWh / mes', '200.000'],
+      ['Factor de potencia', '0,80'],
+      ['Cobro / mes', '$8,25 M'],
+    ],
   },
   {
-    rotulo: 'Si el exceso se repite',
-    titulo: 'Factor multiplicador',
-    cifra: '×12',
-    nota: 'hasta doce veces el cobro',
-    texto: 'El factor M crece mes a mes cuando el exceso no se corrige. Un cobro pequeño termina siendo millonario.',
-    posicion: '30% center',
+    titulo: 'La regla CREG 015 de 2018',
+    posicion: '78% center',
+    datos: [
+      ['Umbral', '50 %'],
+      ['Medición', 'Hora a hora'],
+      ['Factor M', '×12'],
+    ],
   },
   {
-    rotulo: 'Valle del Cauca',
-    titulo: 'Empresas expuestas',
-    cifra: '1.010',
-    nota: 'usuarios no regulados',
-    texto: 'Plantas con motores, compresores y hornos que pueden estar pagándolo hoy sin saberlo.',
-    posicion: '5% center',
+    titulo: 'Empresas expuestas en el Valle',
+    posicion: '40% center',
+    datos: [
+      ['No regulados', '1.010'],
+      ['Sabe qué es', 'Casi nadie'],
+      ['Llega', 'Cada mes'],
+    ],
   },
 ];
 
 export default function Problema() {
-  const [abierta, setAbierta] = useState(0);
+  const [i, setI] = useState(0);
+  const d = DIAPOSITIVAS[i];
+  const mover = (paso) => setI((i + paso + DIAPOSITIVAS.length) % DIAPOSITIVAS.length);
 
   return (
-    <section id="problema" className="seccion seccion--sin-arriba">
+    <section id="problema" className="seccion">
       <div className="contenedor">
-        <div className="problema__cabeza">
-          <div className="problema__lado">
-            <Icono nombre="alerta" tamano={30} />
-            <p className="problema__anio">2018 – hoy</p>
-            <p className="texto-suave">Vigente en toda Colombia</p>
-          </div>
+        <Revelar className="destacado__cabeza">
           <div>
             <Etiqueta>El problema</Etiqueta>
-            <h2 className="titulo-seccion">
-              Un cobro que nadie le explicó,{' '}
-              <span className="declaracion__gris">y que se multiplica.</span>
+            <h2 className="titulo-grande">
+              Un cobro que <span className="resalte">nadie le explicó</span>
             </h2>
-            <p className="texto-suave">
-              Motores, compresores, transformadores y hornos generan energía reactiva. No hace trabajo
-              útil, pero llega en la factura todos los meses y casi nadie sabe qué es.
-            </p>
           </div>
-        </div>
-
-        <div className="acordeon">
-          {FILAS.map((f, i) =>
-            abierta === i ? (
-              <article key={f.titulo} className="acordeon__abierta">
-                <div className="acordeon__foto">
-                  <img src={banner} alt="" style={{ objectPosition: f.posicion }} />
-                  <span className="acordeon__foto-cifra">{f.cifra}</span>
-                  <span className="acordeon__foto-pie">{f.rotulo}</span>
-                </div>
-                <div className="acordeon__cuerpo">
-                  <p className="acordeon__rotulo">{f.rotulo}</p>
-                  <h3>{f.titulo}</h3>
-                  <p className="acordeon__cifra">
-                    {f.cifra} <span>{f.nota}</span>
-                  </p>
-                </div>
-                <p className="acordeon__texto">{f.texto}</p>
-              </article>
-            ) : (
-              <button key={f.titulo} type="button" className="acordeon__fila" onClick={() => setAbierta(i)}>
-                <span className="acordeon__num">{String(i + 1).padStart(2, '0')}</span>
-                <span className="acordeon__centro">
-                  <span className="acordeon__rotulo">{f.rotulo}</span>
-                  <span className="acordeon__titulo">{f.titulo}</span>
-                </span>
-                <span className="circulo-flecha">
-                  <Icono nombre="diagonal" tamano={16} />
+          <div className="destacado__controles">
+            <span className="mono">
+              {String(i + 1).padStart(2, '0')}/{String(DIAPOSITIVAS.length).padStart(2, '0')}
+            </span>
+            <div>
+              <button type="button" onClick={() => mover(-1)} aria-label="Anterior">
+                <span style={{ transform: 'scaleX(-1)', display: 'grid' }}>
+                  <Icono nombre="flecha" />
                 </span>
               </button>
-            ),
-          )}
-        </div>
+              <button type="button" onClick={() => mover(1)} aria-label="Siguiente">
+                <Icono nombre="flecha" />
+              </button>
+            </div>
+          </div>
+        </Revelar>
+        <Revelar as="p" className="texto-suave destacado__texto">
+          Motores, compresores, transformadores y hornos generan energía reactiva. No hace trabajo útil,
+          pero la Resolución CREG 015 de 2018 obliga a pagarla cuando supera el 50 % de la energía
+          activa.
+        </Revelar>
       </div>
+      <Revelar className="contenedor contenedor--ancho">
+        <article className="destacado">
+          <img key={d.titulo} src={banner} alt="" style={{ objectPosition: d.posicion }} />
+          <p className="destacado__titulo">{d.titulo}</p>
+          <div className="destacado__panel">
+            {d.datos.map(([etq, valor]) => (
+              <div key={etq}>
+                <span className="mono">[{etq}]</span>
+                <strong>{valor}</strong>
+              </div>
+            ))}
+          </div>
+        </article>
+      </Revelar>
     </section>
   );
 }
