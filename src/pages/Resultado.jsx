@@ -83,7 +83,7 @@ export default function Resultado() {
           <div className="contenedor">
             <div className="plan__encabezado">
               <div>
-                <Etiqueta>Su plan</Etiqueta>
+                <Etiqueta>Sus planes</Etiqueta>
                 <h2 className="titulo-medio">
                   Así lo paga <em className="resalte">con su ahorro.</em>
                 </h2>

@@ -6,7 +6,7 @@ import Landing from './pages/Landing.jsx';
 import Diagnostico from './pages/Diagnostico.jsx';
 import Resultado from './pages/Resultado.jsx';
 
-// Flujo: Landing → Diagnóstico (5 facturas) → Resultado → Planes (dentro de Resultado).
+// Flujo: Landing → Diagnóstico (sube 5 facturas, pantalla de carga) → Resultado con los 2 planes.
 export default function App() {
   const { pathname } = useLocation();
   // Cada página empieza arriba. Con llaves: en Chromium reciente scrollTo devuelve una promesa

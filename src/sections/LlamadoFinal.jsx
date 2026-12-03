@@ -30,7 +30,7 @@ export default function LlamadoFinal() {
         <h2>
           ¿Cuánto está <span className="resalte">perdiendo?</span>
         </h2>
-        <p>Ingrese sus últimas 5 facturas y en minutos lo sabrá. Es gratis.</p>
+        <p>Suba sus últimas 5 facturas y en minutos lo sabrá. Es gratis.</p>
         <Boton to="/diagnostico">Empezar diagnóstico</Boton>
       </Revelar>
     </section>

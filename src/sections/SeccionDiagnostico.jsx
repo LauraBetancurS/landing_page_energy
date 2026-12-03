@@ -3,9 +3,9 @@ import Etiqueta from '../components/Etiqueta.jsx';
 import Revelar from '../components/Revelar.jsx';
 
 const PASOS = [
-  { n: '01', titulo: 'Ingrese sus últimas 5 facturas', texto: 'Periodo, kWh, kVArh y lo que le cobraron por reactiva.' },
+  { n: '01', titulo: 'Suba sus últimas 5 facturas', texto: 'Fotos o PDF. Nosotros leemos los datos, usted no digita nada.' },
   { n: '02', titulo: 'Aplicamos la regla CREG 015', texto: 'El umbral del 50 % y el factor M, igual que su comercializador.' },
-  { n: '03', titulo: 'Reciba su veredicto y su plan', texto: 'Cuánto pagó, cuánto ahorraría y cómo se paga con ese ahorro.' },
+  { n: '03', titulo: 'Reciba su veredicto y sus planes', texto: 'Cuánto pagó, cuánto ahorraría y cómo se paga con ese ahorro.' },
 ];
 
 // Maqueta del resultado: lo que el cliente ve al terminar.

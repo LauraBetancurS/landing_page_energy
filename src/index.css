@@ -298,3 +298,43 @@ input:focus { outline: 2px solid var(--carbon); outline-offset: -1px; }
   .fila--apilada { height: 100%; min-height: 0; box-shadow: 0 -24px 48px -24px rgba(0, 0, 0, 0.18); }
   .fila--apilada .fila__texto { overflow: hidden; }
 }
+
+/* ---------- Subida de facturas ---------- */
+.subida__contador { margin-left: 10px; color: var(--gris-texto); }
+.subida { display: grid; justify-items: center; gap: 10px; width: 100%; padding: 40px 16px; border: 1.5px dashed #c9cbc3; background: var(--hueso); cursor: pointer; text-align: center; transition: background 0.2s, border-color 0.2s; }
+.subida:hover, .subida--activa { background: var(--lima-suave); border-color: var(--carbon); }
+.subida strong { font-size: 1.1rem; font-weight: 500; }
+.subida .texto-suave { font-size: 0.9rem; }
+.miniaturas { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.miniatura { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; border: 1px dashed #c9cbc3; background: var(--hueso); }
+.miniatura--llena { border-style: solid; border-color: var(--gris-2); background: #fff; }
+.miniatura img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.miniatura__pdf { font-weight: 700; letter-spacing: 0.1em; color: var(--gris-texto); }
+.miniatura__nombre { position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 8px; background: rgba(20, 20, 20, 0.72); color: #fff; font-size: 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.miniatura__quitar { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border: 0; background: var(--carbon); color: var(--hueso); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.miniatura__quitar:hover { background: var(--lima); color: var(--carbon); }
+.nota-demo { color: var(--gris-texto); font-size: 0.85rem; max-width: 70ch; }
+
+/* ---------- Pantalla "Ejecutando diagnóstico" ---------- */
+.carga { min-height: calc(100svh - 84px); display: grid; place-items: center; padding: 48px var(--margen); background: var(--negro); color: var(--hueso); }
+.carga__caja { display: grid; justify-items: center; gap: 18px; width: min(560px, 100%); text-align: center; }
+.carga .mono { color: var(--gris-claro); }
+.carga__medidor { position: relative; width: 132px; height: 132px; margin-bottom: 8px; }
+.carga__medidor svg { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 4; }
+.carga__pista { stroke: rgba(250, 251, 247, 0.12); }
+.carga__arco { stroke: var(--lima); stroke-linecap: square; }
+.carga__porcentaje { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; letter-spacing: -0.03em; }
+.carga__titulo { font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
+.carga__puntos { display: inline-block; animation: titilar 1.2s steps(4) infinite; overflow: hidden; vertical-align: bottom; width: 1.1em; text-align: left; }
+@keyframes titilar { 0% { width: 0; } 100% { width: 1.1em; } }
+.carga__pasos { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 12px; width: 100%; text-align: left; }
+.carga__pasos li { display: flex; align-items: center; gap: 12px; color: rgba(250, 251, 247, 0.35); transition: color 0.3s; }
+.carga__pasos li.actual { color: var(--hueso); }
+.carga__pasos li.hecho { color: var(--gris-claro); }
+.carga__marca { display: grid; place-items: center; width: 22px; height: 22px; flex-shrink: 0; border: 1px solid rgba(250, 251, 247, 0.3); }
+.carga__pasos li.hecho .carga__marca { background: var(--lima); border-color: var(--lima); color: var(--carbon); }
+.carga__pasos li.actual .carga__marca { border-color: var(--lima); animation: latir 1s ease-in-out infinite; }
+@keyframes latir { 50% { background: rgba(223, 255, 91, 0.35); } }
+@media (prefers-reduced-motion: reduce) { .carga__puntos, .carga__pasos li.actual .carga__marca { animation: none; } }
+
+.planes__nota { margin-top: 16px; color: var(--gris-texto); font-size: 0.95rem; }

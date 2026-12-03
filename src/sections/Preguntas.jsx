@@ -14,7 +14,7 @@ const PREGUNTAS = [
   },
   {
     p: '¿Qué necesito para el diagnóstico?',
-    r: 'Los datos de sus últimas 5 facturas de energía: periodo, kWh, kVArh y lo que le cobraron por reactiva. Si la factura trae el factor M o el cargo D, mejor, pero no es obligatorio.',
+    r: 'Solo una foto o PDF de sus últimas 5 facturas de energía. Nosotros leemos el periodo, los kWh, los kVArh y lo que le cobraron por reactiva; usted no tiene que digitar nada.',
   },
   {
     p: '¿De quién es el banco de condensadores?',
