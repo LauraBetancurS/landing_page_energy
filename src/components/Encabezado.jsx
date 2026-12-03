@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/logo.svg';
 import logoOscuro from '../assets/logo-oscuro.svg';
 import Boton from './Boton.jsx';
+import Icono from './Icono.jsx';
 
 // En la landing empieza transparente sobre el banner; al bajar se vuelve blanco y lo acompaña.
 // En las demás páginas siempre es blanco.
@@ -33,7 +34,13 @@ export default function Encabezado() {
           <a href="/#plan">Plan</a>
           <a href="/#preguntas">Preguntas</a>
         </nav>
-        <Boton to="/diagnostico">Diagnóstico gratis</Boton>
+        <div className="encabezado__acciones">
+          <Link to="/ingresar" className="sesion">
+            <Icono nombre="usuario" tamano={18} />
+            <span>Iniciar sesión</span>
+          </Link>
+          <Boton to="/diagnostico">Diagnóstico gratis</Boton>
+        </div>
       </div>
     </header>
   );

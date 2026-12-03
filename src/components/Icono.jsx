@@ -3,6 +3,12 @@ const TRAZOS = {
   flecha: <path d="M5 12h14M13 6l6 6-6 6" />,
   diagonal: <path d="M7 17 17 7M8 7h9v9" />,
   mas: <path d="M12 5v14M5 12h14" />,
+  usuario: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
   check: <path d="m5 12 5 5 9-10" />,
   planta: (
     <>

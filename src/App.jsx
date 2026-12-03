@@ -5,6 +5,8 @@ import PieDePagina from './components/PieDePagina.jsx';
 import Landing from './pages/Landing.jsx';
 import Diagnostico from './pages/Diagnostico.jsx';
 import Resultado from './pages/Resultado.jsx';
+import Ingresar from './pages/Ingresar.jsx';
+import Tablero from './pages/Tablero.jsx';
 
 // Flujo: Landing → Diagnóstico (sube 5 facturas, pantalla de carga) → Resultado con los 2 planes.
 export default function App() {
@@ -23,6 +25,8 @@ export default function App() {
           <Route path="/" element={<Landing />} />
           <Route path="/diagnostico" element={<Diagnostico />} />
           <Route path="/resultado" element={<Resultado />} />
+          <Route path="/ingresar" element={<Ingresar />} />
+          <Route path="/tablero" element={<Tablero />} />
           <Route path="*" element={<Landing />} />
         </Routes>
       </main>
